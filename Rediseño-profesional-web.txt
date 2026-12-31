@@ -1,1 +1,67 @@
-   index.html
+  <!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A_F_B CAPITAL CORP</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#0A0F2A;color:#fff}
+.gold{color:#C9A84C}.btn{background:linear-gradient(135deg,#E8C766,#C9A84C);color:#0A0F2A;border:0;padding:14px;border-radius:14px;font-weight:800;width:100%}
+.card{background:#11183d;border:1px solid #C9A84C55;border-radius:18px;padding:16px;margin:12px}
+input{width:100%;padding:13px;border-radius:12px;background:#0d1433;color:#fff;border:1px solid #C9A84C66;margin:8px 0}
+#calc{max-width:390px;margin:auto;min-height:100vh;background:#dbeafe;color:#111;padding:20px}
+#disp{font-size:52px;text-align:right;padding:30px 6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid button{height:72px;border-radius:50%;border:0;font-size:26px;background:#fff}
+.op{background:#93c5fd!important;color:#fff}.eq{background:#2563eb!important;color:#fff}
+.hidden{display:none}nav{position:fixed;bottom:0;left:0;right:0;background:#0d1433;display:flex;overflow:auto}
+nav button{flex:1;min-width:74px;background:none;border:0;color:#fff;padding:10px 2px;font-size:11px}
+main{padding-bottom:90px;max-width:720px;margin:auto}
+#clip{position:fixed;right:16px;bottom:86px;width:62px;height:62px;border-radius:50%;background:#C9A84C;font-size:30px;border:2px solid #ffe9a8}
+</style></head><body>
+
+<section id="calc"><div id="disp">0</div><div class="grid" id="keys"></div></section>
+
+<section id="login" class="hidden"><div style="max-width:420px;margin:auto;padding:28px 16px">
+<div style="text-align:center;font-size:64px">🦁</div>
+<h1 class="gold" style="text-align:center">A_F_B CAPITAL CORP</h1>
+<input id="user" value="Felipe"><input id="pass" type="password" placeholder="Contraseña">
+<button class="btn" onclick="login()">Entrar</button><p id="err" style="color:#fca5a5"></p></div></section>
+
+<section id="app" class="hidden">
+<header style="padding:16px"><b class="gold">🦁 A_F_B CAPITAL CORP</b></header>
+<main id="view"></main><button id="clip" onclick="go('agente')">📎</button>
+<nav>
+<button onclick="go('inicio')">🏠<br>Inicio</button>
+<button onclick="go('martillo')">🔨<br>Martillo</button>
+<button onclick="go('trading')">📈<br>Trading</button>
+<button onclick="go('billetera')">💰<br>Billetera</button>
+<button onclick="go('pred')">🎯<br>Predicciones</button>
+<button onclick="go('p2p')">🤝<br>P2P</button>
+<button onclick="go('mensajes')">💬<br>Mensajes</button>
+</nav></section>
+
+<script>
+let expr='';const disp=document.getElementById('disp');
+['C','+/-','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','⌫','='].forEach(k=>{
+let b=document.createElement('button');b.textContent=k;
+if('÷×-+'.includes(k))b.className='op';if(k=='=')b.className='eq';
+b.onclick=()=>{if(k=='C')expr='';else if(k=='⌫')expr=expr.slice(0,-1);
+else if(k=='='){if(expr=='2548'){calc.classList.add('hidden');login.classList.remove('hidden');return}
+try{expr=String(eval(expr.replaceAll('×','*').replaceAll('÷','/')))}catch(e){expr='Error'}}
+else if(k=='+/-')expr='-'+expr;else expr+=k;disp.textContent=expr||'0'};
+keys.appendChild(b)});
+function login(){if(user.value=='Felipe'&&pass.value=='Felipe$'){
+document.getElementById('login').classList.add('hidden');app.classList.remove('hidden');go('inicio')}
+else err.textContent='Clave incorrecta'}
+const P={
+inicio:`<div class="card"><small>Patrimonio total</small><h1 class="gold">$206.733.859 COP</h1>
+<p>🏠 Casa Garzón — William Salas<br>🌱 Lote Garzón — Jaqueline Silva Severino<br>🛵 Moto Tailg — Felipe</p></div>
+<div class="card"><b>【entity-Binance¦canonical_name=Binance】 / Hapi / Trii — Solo lectura</b><p>【entity-Binance¦canonical_name=Binance】 185.12 USDT<br>Hapi $18.03<br>Trii $60.262,2 COP</p></div>`,
+martillo:`<div class="card"><h2 class="gold">🔨 Martillo</h2><p>Casa Garzón $160.000.000</p><button class="btn">Invertir simulado</button><p>Lote Garzón $35.000.000</p><button class="btn">Invertir simulado</button></div>`,
+trading:`<div class="card"><h2 class="gold">📈 Trading simulado</h2><button class="btn">Comprar simulado</button></div>`,
+billetera:`<div class="card"><h2 class="gold">💰 Billetera simulada</h2><p>USDT / BTC / COP simulados</p></div>`,
+pred:`<div class="card"><h2 class="gold">🎯 Predicciones</h2><p>Juego con puntos, no apuesta real.</p><p>⚽ 【entity-Nacional¦canonical_name=Atlético Nacional】 vs 【entity-Millonarios¦canonical_name=Millonarios】</p><button class="btn">Jugar 10 puntos</button></div>`,
+p2p:`<div class="card"><h2 class="gold">🤝 P2P simulado</h2><p>50 USDT simulados por $165.780 COP simulados</p><button class="btn">Aceptar</button><p>🛵 Moto Tailg $1.000.000 COP</p><button class="btn">Reservar</button></div>`,
+mensajes:`<div class="card"><h2 class="gold">💬 Mensajes</h2><p>Jaqueline Silva Severino</p><p>William Salas</p><p>📎 Asistente</p></div>`,
+agente:`<div class="card" style="text-align:center"><div style="font-size:64px">📎</div><h2 class="gold">Asistente A_F_B</h2><p>Total: $206.733.859 COP</p></div>`};
+function go(p){view.innerHTML=P[p]}
+</script></body></html>
